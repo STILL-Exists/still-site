@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>STILL</title>
+    <style>
+        body {
+            background-color: #ffffff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 100px 20px;
+            color: #111111;
+        }
+        img {
+            max-width: 200px;
+            margin-bottom: 40px;
+        }
+        h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin: 10px 0;
+        }
+        .buttons {
+            margin-top: 50px;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+            border: 1px solid #111111;
+            background-color: #ffffff;
+            color: #111111;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+        button:hover {
+            background-color: #111111;
+            color: #ffffff;
+        }
+        #walletInfo {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Logo -->
+    <img src="assets/STILL_Logo.svg" alt="STILL Logo">
+
+    <!-- Core Narrative -->
+    <p>STILL exists.</p>
+    <p>Not to be loud.<br>
+       Not to be flashy.<br>
+       Not to be rushed.</p>
+    <p>We are here for the long view.<br>
+       We are here for time itself.</p>
+
+    <!-- Navigation Buttons -->
+    <div class="buttons">
+        <button onclick="window.open('manifesto.html','_blank')">Read Manifesto</button>
+        <button onclick="window.open('project.html','_blank')">Project Basics</button>
+        <button id="connectWallet">Connect Wallet</button>
+    </div>
+
+    <!-- Wallet Info -->
+    <div id="walletInfo"></div>
+
+    <!-- JavaScript for Wallet Connection -->
+    <script>
+        const connectButton = document.getElementById("connectWallet");
+        const walletInfo = document.getElementById("walletInfo");
+
+        connectButton.addEventListener("click", async () => {
+            try {
+                const provider = window.solana;
+                if (!provider || !provider.isPhantom) {
+                    alert("Please install Phantom Wallet to connect.");
+                    return;
+                }
+
+                const resp = await provider.connect();
+                const publicKey = resp.publicKey.toString();
+
+                walletInfo.innerHTML = `
+                    <p>Wallet Connected: ${publicKey}</p>
+                    <p>Tenure: 0 days</p>
+                    <p>Influence: 0</p>
+                    <p>Continuity Marks: 0</p>
+                `;
+            } catch (err) {
+                console.error(err);
+                walletInfo.innerHTML = `<p style="color:red;">Failed to connect wallet.</p>`;
+            }
+        });
+    </script>
+
+</body>
+</html>
